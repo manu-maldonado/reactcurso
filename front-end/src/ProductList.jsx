@@ -2,7 +2,38 @@ import { useState } from "react";
 import { ProductItem } from "./ProductItem";
 import { SearchBox } from "./SearchBox";
 
-export function GetAllProducts({ products }) {
+export function GetAllProducts({ products, onEdit, onRemove }) {
+  const [sort, setSort] = useState({ order: "asc", key: "" });
+
+  function handleSort(key) {
+    setSort((current) => ({
+      key,
+      order:
+        current.key === key
+          ? current.order === "asc"
+            ? "desc"
+            : "asc"
+          : "asc",
+    }));
+  }
+
+  function compareValues(a, b) {
+    if (typeof a === "number" && typeof b === "number") {
+      return a - b;
+    }
+
+    return String(a ?? "").localeCompare(String(b ?? ""), "es", {
+      sensitivity: "base",
+      numeric: true,
+    });
+  }
+
+  const sortedProducts = sort.key
+    ? [...products].sort((a, b) => {
+        const result = compareValues(a[sort.key], b[sort.key]);
+        return sort.order === "asc" ? result : -result;
+      })
+    : [...products];
   // {products} --- props
 
     const [search, setSearch] = useState("")
@@ -48,36 +79,14 @@ const sorterProducts = BuscarProducts.sort((a, b) => {
       <table>
         <tr>
           <th>#</th>
-          <th onClick={() =>
-                setAscending({ order: "!objAsc.order", key: "nombre"})
-            }
-          >
-            Nombre</th>
-          <th onClick={() =>
-                setAscending({ order: !objAsc.order, key: "precio"})
-            }
-            >
-                Precio</th>
-          <th onClick={() =>
-                setAscending({ order: !objAsc.order, key: "stock"})
-            }
-            >
-                Stock</th>
-          <th onClick={() =>
-                setAscending({ order: !objAsc.order, key: "categoria"})
-            }
-            >
-                Categoria</th>
+          <th>Nombre</th>
+          <th>Precio</th>
+          <th>Stock</th>
+          <th>Categoria</th>
         </tr>
-        {BuscarProducts.length > 0? BuscarProducts.map((producto) => (
-            <>
-            <p>{producto.nombre === "Mause Inalámbrico"? "Best choise": ""}</p>
-          <ProductItem id={producto.id} producto={producto} /> 
-          {/* // { id: 323123 , producto:{ name:"dasdas"}*/}
-          </>
-        )):(
-            <p>No se encontrarón productos</p>
-        )}
+        {products.map((producto) => (
+          <ProductItem id={producto.id} producto={producto} /> // { id: 323123 , producto:{ name:"dasdas"}}
+        ))}
       </table>      
     </div>
   );
