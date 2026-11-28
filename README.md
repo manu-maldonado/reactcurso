@@ -2,7 +2,7 @@
 
 Karla Tovar
 
-**Despliegue:** [Ver proyecto en Vercel]((https://reactcurso-ruby.vercel.app/))
+**Despliegue:** [Ver proyecto en Vercel](https://reactcurso-ruby.vercel.app/)
 
 ## Navegación del proyecto
 
