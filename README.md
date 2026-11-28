@@ -1,6 +1,6 @@
 # React Curso — Módulo 8
 
-**Autora:** Karla Tovar
+Karla Tovar
 
 **Despliegue:** [Ver proyecto en Vercel]((https://reactcurso-ruby.vercel.app/))
 
