@@ -1,5 +1,5 @@
-import { ProductItem } from "./ProductItem";
 import { useState } from "react";
+import { ProductItem } from "./ProductItem";
 
 export function GetAllProducts({ products, onEdit, onRemove }) {
   const [isAsending, setIsAsending] = useState({ order: true, key: "" });
@@ -32,16 +32,13 @@ export function GetAllProducts({ products, onEdit, onRemove }) {
         return;
     }
   }
-
   // {products} --- props
   return (
     <div>
       <table>
         <thead>
           <tr>
-            <th>Actualizar</th>
-            <th>Eliminar</th>
-            <th>Id</th>
+            <th>#</th>
             <th
               onClick={(evt) =>
                 setIsAsending({ order: !isAsending, key: "nombre" })
@@ -73,21 +70,15 @@ export function GetAllProducts({ products, onEdit, onRemove }) {
           </tr>
         </thead>
         <tbody>
-          {sortedProducts.length > 0 ? (
-            sortedProducts.map((producto) => (
-              <ProductItem
-                key={producto.id}
-                id={producto.id}
-                producto={producto}
-                onEdit={onEdit}
-                onRemove={onRemove}
-              />
-            ))
-          ) : (
-            <tr>
-              <th>No se encontraron productos</th>
-            </tr>
-          )}
+          {products.map((producto) => (
+            <ProductItem
+              key={producto.id}
+              id={producto.id}
+              producto={producto}
+              onEdit={onEdit}
+              onRemove={onRemove}
+            /> // { id: 323123 , producto:{ name:"dasdas"}}
+          ))}
         </tbody>
       </table>
     </div>

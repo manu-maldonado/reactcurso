@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import "./form.css";
 import { ProductForm } from "./ProductForm";
 import { GetAllProducts } from "./ProductList";
-
 export function Catalogo({ products }) {
-  const [productos, setProductos] = useState([...products]);
+  //definir estado para productos, cargando
+  const [productos, setProductos] = useState([]);
   const [isLoading, setLoading] = useState(true);
 
+  //controlar si el formulario esta siendo abierto y si estamos editando o creando
   const [showForm, setShowForm] = useState(false);
-  const [productSeleccionado, setProductSeleccionado] = useState(null);
+  const [productSeleccionado, setproductSeleccionado] = useState(null);
 
   useEffect(() => {
     setTimeout(() => {
@@ -19,29 +20,35 @@ export function Catalogo({ products }) {
 
   //crud -create, read, update, delete
   const handlerSaveProduct = (nuevoOActualizado) => {
+    // update: reemplazar el producto seleccionado con el id
     if (productSeleccionado) {
+      //reemplacemos el product que coincida con el id
       setProductos((prev) =>
         prev.map((p) =>
-          p.id == productSeleccionado.id ? nuevoOActualizado : p
+          p.id == productSeleccionado.id ? nuevoOActualizado : p,
         ),
       );
     } else {
+      // agrega un nuevo elemento
       setProductos((prev) => [
         ...prev,
         { ...nuevoOActualizado, id: `p${Date.now()}` },
       ]);
     }
 
+    //cerrar formulario y limpiarlo
     setShowForm(false);
-    setProductSeleccionado(null);
+    setproductSeleccionado(null);
   };
 
   const handlerRemoveProduct = (id) => {
+    // Elimine, filtre o saque de productos el id seleccionado
+    // podriamos eliminar con filter, o con slice
     setProductos((prev) => prev.filter((p) => p.id != id));
   };
 
   const handlerIniciarEdicion = (producto) => {
-    setProductSeleccionado(producto);
+    setproductSeleccionado(producto);
     setShowForm(true);
   };
 
@@ -49,7 +56,7 @@ export function Catalogo({ products }) {
     <>
       <div>
         {isLoading ? (
-          <h4>Cargando productos...</h4>
+          <h4>Cargando...</h4>
         ) : (
           <GetAllProducts
             products={productos}
@@ -57,32 +64,34 @@ export function Catalogo({ products }) {
             onRemove={handlerRemoveProduct}
           />
         )}
-      </div>
-      <div className="mag-btns">
-        <button
-          onClick={() => {
-            setProductSeleccionado(null);
-            setShowForm(true);
-          }}
-          className="mag-btn mag-btn-primary"
-        >
-          Agregar Producto
-        </button>
-      </div>
 
-      {showForm ? (
-        <ProductForm
-          key={productSeleccionado ? productSeleccionado.id : ""}
-          productoAEditar={productSeleccionado}
-          onSave={handlerSaveProduct}
-          onCancel={() => {
-            setShowForm(false);
-            setProductSeleccionado(null);
-          }}
-        />
-      ) : (
-        ""
-      )}
+        <div className="mag-btns">
+          <button
+            onClick={() => {
+              setproductSeleccionado(null);
+              setShowForm(true);
+            }}
+            className="mag-btn mag-btn-primary"
+          >
+            Agregar Producto
+          </button>
+          {/* <button onClick={()=> setCanHandleForm(false)} className="mag-btn mag-btn-ghost">Eliminar Producto</button> */}
+        </div>
+
+        {showForm ? (
+          <ProductForm
+            key={productSeleccionado ? productSeleccionado.id : ""}
+            productAEditar={productSeleccionado}
+            onSave={handlerSaveProduct}
+            onCancel={() => {
+              setShowForm(false);
+              setproductSeleccionado(null);
+            }}
+          />
+        ) : (
+          ""
+        )}
+      </div>
     </>
   );
 }
