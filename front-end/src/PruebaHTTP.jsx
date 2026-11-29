@@ -81,6 +81,49 @@ const crearPublicacion = async (e) => {
   }
 };
 
+const actualizarPublicacion = async (post) => {
+    setError("");
+
+    try {
+      const datos = {
+        title: "Título actualizado",
+        body: post.body,
+        userId: post.userId
+      };
+
+      const respuesta = await postService.actualizarPost(
+        post.id,
+        datos
+      );
+
+      console.log("Publicación actualizada:", respuesta);
+
+      setPosts(prev =>
+        prev.map(p => p.id === post.id ? respuesta : p)
+      );
+
+    } catch (error) {
+      console.error(error);
+      setError("No se pudo actualizar la publicación");
+    }
+  };
+  const eliminarPublicacion = async (id) => {
+    setError("");
+
+    try {
+      const respuesta = await postService.eliminarPost(id);
+
+      console.log("Publicación eliminada:", respuesta);
+
+      setPosts(prev =>
+        prev.filter(post => post.id !== id)
+      );
+
+    } catch (error) {
+      console.error(error);
+      setError("No se pudo eliminar la publicación");
+    }
+  };
 
   return (
     <div>
@@ -97,12 +140,28 @@ const crearPublicacion = async (e) => {
       {loading && <p>Cargando...</p>}
       {error && <p>{error}</p>}
 
+      
       {posts.map(post => (
         <div key={post.id}>
           <h3>{post.title}</h3>
           <p>{post.body}</p>
+
+          <button
+            onClick={() => actualizarPublicacion(post)}
+          >
+            UPDATE - Actualizar
+          </button>
+
+          <button
+            onClick={() => eliminarPublicacion(post.id)}
+          >
+            DELETE - Eliminar
+          </button>
+
+          <hr />
         </div>
       ))}
+
 
 
     <form onSubmit={crearPublicacion}>

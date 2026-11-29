@@ -14,9 +14,19 @@ export const postService = {
     return clients.search.get("/posts");
   },
 
-  // POST: Crear publicación
+  // CREATE: Crear publicación
   crearPost(datos) {
     return clients.search.post("/posts", datos);
+  },
+
+  // UPDATE: Actualizar publicación
+  actualizarPost(id, datos) {
+    return clients.search.put(`/posts/${id}`, datos);
+  },
+
+  // DELETE: Eliminar publicación
+  eliminarPost(id) {
+    return clients.search.delete(`/posts/${id}`);
   },
 
 };

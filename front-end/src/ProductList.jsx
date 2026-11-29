@@ -1,74 +1,70 @@
+
 import { useState } from "react";
 import { ProductItem } from "./ProductItem";
 
 export function GetAllProducts({ products, onEdit, onRemove }) {
-const [isAsending, setIsAsending] = useState({ order: true, key: "" });
 
-  const sortedProducts = products.sort((a, b) => {
+  const [isAsending, setIsAsending] = useState({
+    order: true,
+    key: ""
+  });
+
+  const sortedProducts = [...products].sort((a, b) => {
     return setPredicatedSort(
       a[isAsending.key],
       b[isAsending.key],
-      isAsending.order,
+      isAsending.order
     );
   });
 
   function setPredicatedSort(a, b, order) {
     switch (typeof a) {
       case "number":
-        // order - default asc
-        if (order) {
-          return a - b;
-        } else {
-          return b - a;
-        }
+        return order ? a - b : b - a;
+
       case "string":
-        if (order) {
-          return a.localeCompare(b);
-        } else {
-          return b.localeCompare(a);
-        }
-      case "boolean":
-        //to-do will implement it
-        return;
+        return order
+          ? a.localeCompare(b)
+          : b.localeCompare(a);
+
+      default:
+        return 0;
     }
   }
-  // {products} --- props
+
+  function cambiarOrden(key) {
+    setIsAsending(prev => ({
+      order: prev.key === key ? !prev.order : true,
+      key: key
+    }));
+  }
+
   return (
     <div>
       <table>
         <thead>
           <tr>
-            <th>#</th>
-            <th
-              onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "nombre" })
-              }
-            >
+            <th>Editar</th>
+            <th>Eliminar</th>
+
+            <th onClick={() => cambiarOrden("nombre")}>
               Nombre
             </th>
-            <th
-              onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "precio" })
-              }
-            >
+
+            <th onClick={() => cambiarOrden("precio")}>
               Precio
             </th>
-            <th
-              onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "stock" })
-              }
-            >
+
+            <th onClick={() => cambiarOrden("stock")}>
               Stock
             </th>
-            <th
-              onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "categoria" })
-              }
-            >
-              Categoria
+
+            <th onClick={() => cambiarOrden("categoria")}>
+              Categoría
             </th>
           </tr>
         </thead>
+
         <tbody>
           {sortedProducts.length > 0 ? (
             sortedProducts.map((producto) => (
@@ -76,19 +72,19 @@ const [isAsending, setIsAsending] = useState({ order: true, key: "" });
                 key={producto.id}
                 id={producto.id}
                 producto={producto}
+                onEdit={onEdit}
+                onRemove={onRemove}
               />
             ))
           ) : (
             <tr>
-              <th>No se encontraron productos</th>
+              <td colSpan={6}>
+                No se encontraron productos
+              </td>
             </tr>
           )}
         </tbody>
-        {products.map((producto) => (
-          <ProductItem id={producto.id} producto={producto} onEdit={onEdit} onRemove={onRemove}  /> // { id: 323123 , producto:{ name:"dasdas"}}
-        ))}
-        
-      </table>             
+      </table>
     </div>
   );
 }
