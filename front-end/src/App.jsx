@@ -7,6 +7,9 @@ import { LoginForm } from "./loginForm.jsx";
 import { ProtectedRoute } from "./protectedRoute.jsx";
 import { PaginaInicio } from "./PaginaInicio.jsx";
 import { Ejercicio1 } from "./ejercicio1/Ejercicio1.jsx";
+import { CatalogoRutas } from "./ejercicio2/CatalogoRutas.jsx";
+import { DetallePerfume } from "./ejercicio2/DetallePerfume.jsx";
+import { PaginaNoEncontrada } from "./PaginaNoEncontrada.jsx";
 
 function AppShell() {
   const { user, status, logout } = useAuth();
@@ -72,12 +75,15 @@ function AppShell() {
         <div className="side-menu-inner">
           <span className="menu-label">Explorar</span>
           <Link to="/" onClick={() => setMenuOpen(false)}>
-            <span aria-hidden="true">🏠</span> Inicio
+            <span aria-hidden="true"></span> Inicio
           </Link>
 
           <span className="menu-label">Ejercicios</span>
           <Link to="/ejercicio-1" onClick={() => setMenuOpen(false)}>
-            <span aria-hidden="true">📦</span> Ejercicio 1
+            <span aria-hidden="true"></span> Ejercicio 1
+          </Link>
+          <Link to="/ejercicio-2" onClick={() => setMenuOpen(false)}>
+            <span aria-hidden="true"></span> Ejercicio 2
           </Link>
         </div>
       </nav>
@@ -107,7 +113,23 @@ function AppShell() {
               </ProtectedRoute>
             }
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route
+            path="/ejercicio-2"
+            element={
+              <ProtectedRoute>
+                <CatalogoRutas />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ejercicio-2/perfume/:id"
+            element={
+              <ProtectedRoute>
+                <DetallePerfume />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<PaginaNoEncontrada />} />
         </Routes>
       </main>
     </div>
