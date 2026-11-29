@@ -1,181 +1,126 @@
-import { useState } from 'react'
-import { PlaceHolder } from "./PlaceHolder";
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import { allProducts }  from './productosMock.js'
-import { Catalogo } from './Catalogo.jsx'
-import { UseEffectSinArreglo } from './UseEffectSinArreglo.jsx'
-import { UseEffectArregloVacio } from './UseEffectArregloVacio.jsx'
-import { UseEffectVariables } from './UseEffectVariables.jsx'
-import { UseEffectCleanup } from './UseEffectCleanup.jsx'
-import { SearchTermBox } from './SearchTermBox.jsx'
-import { SearchProduct } from "./SearchProduct"
-import { Calculadora } from "./Calculadora.jsx"
-import { BrowserRouter, Routes, Route, Link } from 'react-router-dom'
-import { Home } from './Home.jsx'
-import { DetallePlaceHolder } from './DetallePlaceHolder.jsx'
+import { useState } from "react";
+import { BrowserRouter, Link, Navigate, Route, Routes } from "react-router-dom";
+import "./App.css";
+import { AuthProvider } from "./services/authProvider.jsx";
+import { useAuth } from "./services/useAuth.js";
+import { LoginForm } from "./loginForm.jsx";
+import { ProtectedRoute } from "./protectedRoute.jsx";
+import { PaginaInicio } from "./PaginaInicio.jsx";
+import { Ejercicio1 } from "./ejercicio1/Ejercicio1.jsx";
 
-function App() {
-  const [count, setCount] = useState(0);
-  const [saludo, setSaludo] = useState("Hola desconocido");
+function AppShell() {
+  const { user, status, logout } = useAuth();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  if (status === "loading") {
+    return (
+      <main className="session-screen" aria-live="polite">
+        <span className="loader" aria-hidden="true" />
+        <p>Verificando sesión...</p>
+      </main>
+    );
+  }
+
+  if (status !== "authenticated") return <LoginForm />;
+
+  async function handleLogout() {
+    await logout();
+  }
 
   return (
-    <>
-    <BrowserRouter>
-    <nav>
-      <Link to="/">Home</Link>
-    </nav>
-    <main>
-      <Routes>
-        <Route path="/" element={<Home/>}></Route>
-        <Route path="/detalle/:id" element={<DetallePlaceHolder/>}></Route>
-
-      </Routes>
-    
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        
-        <Calculadora />
-        <SearchProduct products={allProducts} />
-        <label>Count is {count}</label>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          +
-        </button>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count - 1)}
-        >
-          -
-        </button>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount(() => 0)}
-        >
-          {" "}
-          reset
-        </button>
-      </section>
-
+    <div className="app-shell">
       <input
-        onInput={(evt) => {
-          setSaludo(evt.target.value);
-        }}
-      ></input>
-      <div>
-          <h1>Get started</h1>
-          <h3>Call Api search</h3>
-          <SearchTermBox/>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-          <UseEffectSinArreglo/>
-          <UseEffectArregloVacio/>
-          <UseEffectVariables/>
-          <UseEffectCleanup/>
-        
-        </div>
-        <PlaceHolder/>
-      <h4>{saludo}</h4>
-      <div className="ticks"></div>
-      <Catalogo products={allProducts}/>
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        className="menu-toggle"
+        type="checkbox"
+        id="menu-toggle"
+        checked={menuOpen}
+        onChange={(evt) => setMenuOpen(evt.target.checked)}
+      />
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <header className="topbar">
+        <div className="brand-wrap">
+          <label
+            className="sandwich"
+            htmlFor="menu-toggle"
+            aria-label="Abrir menú"
+          >
+            <span />
+            <span />
+            <span />
+          </label>
+          <Link className="brand" to="/">
+            ReactCurso
+          </Link>
+        </div>
+
+        <div className="topbar-user">
+          <span className="avatar" aria-hidden="true">
+            {(user?.name || user?.email || "U").charAt(0).toUpperCase()}
+          </span>
+          <span className="user-name">{user?.name || user?.email}</span>
+          <button
+            type="button"
+            className="logout-button"
+            onClick={handleLogout}
+          >
+            Salir
+          </button>
+        </div>
+      </header>
+
+      <nav className="side-menu" aria-label="Navegación principal">
+        <div className="side-menu-inner">
+          <span className="menu-label">Explorar</span>
+          <Link to="/" onClick={() => setMenuOpen(false)}>
+            <span aria-hidden="true">🏠</span> Inicio
+          </Link>
+
+          <span className="menu-label">Ejercicios</span>
+          <Link to="/ejercicio-1" onClick={() => setMenuOpen(false)}>
+            <span aria-hidden="true">📦</span> Ejercicio 1
+          </Link>
+        </div>
+      </nav>
+
+      <label
+        className="menu-backdrop"
+        htmlFor="menu-toggle"
+        aria-hidden="true"
+      />
+
+      <main className="app-content">
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <PaginaInicio />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="/login" element={<Navigate to="/" replace />} />
+          <Route
+            path="/ejercicio-1"
+            element={
+              <ProtectedRoute>
+                <Ejercicio1 />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
       </main>
-      </BrowserRouter>
-    </>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <AppShell />
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
