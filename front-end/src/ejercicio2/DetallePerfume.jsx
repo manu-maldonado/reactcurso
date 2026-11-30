@@ -5,7 +5,10 @@ import { PaginaNoEncontrada } from "../PaginaNoEncontrada.jsx";
 
 export function DetallePerfume() {
   const { id } = useParams();
-  const perfume = perfumesEjemplo.find((item) => item.id === Number(id));
+  const perfumesEncontrados = perfumesEjemplo.filter(
+    (item) => item.id === Number(id)
+  );
+  const perfume = perfumesEncontrados[0];
 
   if (!perfume) return <PaginaNoEncontrada />;
 

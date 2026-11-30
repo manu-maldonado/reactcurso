@@ -14,8 +14,7 @@ export function Ejercicio1() {
   );
 
   const agregarPerfume = (perfumeNuevo) => {
-    const listaIds = perfumes.map((perfume) => perfume.id);
-    const idNuevo = listaIds.length > 0 ? Math.max(...listaIds) + 1 : 1;
+    const idNuevo = perfumes.length + 1;
     setPerfumes([...perfumes, { ...perfumeNuevo, id: idNuevo }]);
   };
 

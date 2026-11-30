@@ -9,6 +9,7 @@ import { PaginaInicio } from "./PaginaInicio.jsx";
 import { Ejercicio1 } from "./ejercicio1/Ejercicio1.jsx";
 import { CatalogoRutas } from "./ejercicio2/CatalogoRutas.jsx";
 import { DetallePerfume } from "./ejercicio2/DetallePerfume.jsx";
+import { Ejercicio3 } from "./ejercicio3/Ejercicio3.jsx";
 import { PaginaNoEncontrada } from "./PaginaNoEncontrada.jsx";
 
 function AppShell() {
@@ -85,6 +86,9 @@ function AppShell() {
           <Link to="/ejercicio-2" onClick={() => setMenuOpen(false)}>
             <span aria-hidden="true"></span> Ejercicio 2
           </Link>
+          <Link to="/ejercicio-3" onClick={() => setMenuOpen(false)}>
+            <span aria-hidden="true"></span> Ejercicio 3
+          </Link>
         </div>
       </nav>
 
@@ -126,6 +130,14 @@ function AppShell() {
             element={
               <ProtectedRoute>
                 <DetallePerfume />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/ejercicio-3"
+            element={
+              <ProtectedRoute>
+                <Ejercicio3 />
               </ProtectedRoute>
             }
           />

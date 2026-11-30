@@ -29,10 +29,6 @@ export function FormularioPerfume({ alGuardar }) {
       setMensajeError("El stock no puede ser negativo.");
       return;
     }
-    if (!Number.isInteger(Number(datos.stock))) {
-      setMensajeError("El stock debe ser un número entero.");
-      return;
-    }
 
     alGuardar({
       nombre: datos.nombre.trim(),
@@ -46,7 +42,7 @@ export function FormularioPerfume({ alGuardar }) {
   };
 
   return (
-    <form onSubmit={enviarFormulario} noValidate>
+    <form onSubmit={enviarFormulario}>
       <h3>Agregar perfume</h3>
 
       <input
