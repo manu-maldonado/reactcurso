@@ -17,6 +17,10 @@ import { PlaceHolder } from "./PlaceHolder.jsx";
 import { Home } from "./Home.jsx";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
 import { ServiciosEjercicio } from "./ServiciosEjercicio.jsx";
+import { productosDummy } from "./dataDummy/productosDummy.js";
+import { Error404 } from "./errorPage/Error404.jsx";
+import { DetallesProducto } from "./routes/DetallesProducto.jsx";
+import { MostrarProductos } from "./routes/MostrarProductos.jsx";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -26,14 +30,28 @@ function App() {
     <>
       <BrowserRouter>
         <nav>
-          <Link to="/">Home</Link>
+          <Link to="/">Inicio</Link>
+          <br />
+          <Link to="/catalogo">Muestra el catálogo</Link>
+          <br />
+          <Link to="/api/dummyJson">API jsonDummy</Link>
         </nav>
         <main>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route
+              path="/catalogo"
+              element={<Catalogo products={productosDummy} />}
+            />
+            <Route path="/Error404" element={<Error404 />} />
+            <Route
+              path="/detalles/:id"
+              element={<DetallesProducto productos={productosDummy} />}
+            />
+            <Route path="/api/dummyJson" element={<MostrarProductos />} />
             {/* <Route path="/detalle/:id" element={<DetallePlaceHolder />} /> */}
           </Routes>
-          <section id="center">
+          {/* <section id="center">
             <div className="hero">
               <img
                 src={heroImg}
@@ -45,7 +63,6 @@ function App() {
               <img src={reactLogo} className="framework" alt="React logo" />
               <img src={viteLogo} className="vite" alt="Vite logo" />
             </div>
-            {/* <PlaceHolder /> */}
             <div>
               <h1>Get started</h1>
               <ServiciosEjercicio />
@@ -83,9 +100,9 @@ function App() {
               {" "}
               reset
             </button>
-          </section>
+          </section> */}
 
-          <input
+          {/* <input
             onInput={(evt) => {
               setSaludo(evt.target.value);
             }}
@@ -93,9 +110,9 @@ function App() {
 
           <h4>{saludo}</h4>
           <div className="ticks"></div>
-          <Catalogo products={allProducts} />
+          <Catalogo products={allProducts} /> */}
           <section id="next-steps">
-            <div id="docs">
+            {/* <div id="docs">
               <svg className="icon" role="presentation" aria-hidden="true">
                 <use href="/icons.svg#documentation-icon"></use>
               </svg>
@@ -115,7 +132,7 @@ function App() {
                   </a>
                 </li>
               </ul>
-            </div>
+            </div> */}
             <div id="social">
               <svg className="icon" role="presentation" aria-hidden="true">
                 <use href="/icons.svg#social-icon"></use>

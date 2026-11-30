@@ -58,13 +58,8 @@ export function ProductForm({ productAEditar, onSave, onCancel }) {
 
         <div className="msf-body">
           <div className="msf-panel msf-panel-1">
-            <h3>Your Info</h3>
+            <h3>Formulario de Productos</h3>
             <h3>{productAEditar ? "Editar Producto" : "Nuevo Producto"}</h3>
-            {/* id: "p2",
-    nombre: "Mouse Inalámbrico",
-    precio: 45,
-    stock: 0,
-    categoria: "Periféricos", */}
 
             <input
               type="text"
@@ -75,45 +70,49 @@ export function ProductForm({ productAEditar, onSave, onCancel }) {
             />
             <input
               type="text"
-              name="nombre"
-              placeholder="Name"
+              name="title"
+              placeholder="Nombre del productos"
               onChange={handleChange}
-              value={formData.nombre}
+              value={formData.title}
             />
             <input
               type="text"
-              name="precio"
-              placeholder="precio"
+              name="price"
+              placeholder="Precio del producto"
               onChange={handleChange}
-              value={formData.precio}
+              value={formData.price}
+            />
+            <input
+              type="text"
+              s
+              name="category"
+              placeholder="Categoria"
+              onChange={handleChange}
+              value={formData.category}
+            />
+            <input
+              type="text"
+              name="descripcion"
+              placeholder="Descripción"
+              onChange={handleChange}
+              value={formData.descripcion}
             />
             <input
               type="text"
               name="stock"
+              placeholder="Stock"
               onChange={handleChange}
               value={formData.stock}
             />
-            <input
-              type="text"
-              name="category"
-              onChange={handleChange}
-              value={formData.category}
-            />
-            {/* to-do move to selectlist */}
-            <input type="text" placeholder="category" readOnly="true" />
             <div className="msf-actions">
-              <button>
+              <button className="msf-btn">
                 {productAEditar ? (
-                  <label htmlFor="step" className="msf-btn">
-                    Actualizar
-                  </label>
+                  <label htmlFor="step">Actualizar</label>
                 ) : (
-                  <label htmlFor="step" className="msf-btn">
-                    Guardar
-                  </label>
+                  <label htmlFor="step">Guardar</label>
                 )}
               </button>
-              <button type="button" onClick={onCancel}>
+              <button type="button" className="msf-btn" onClick={onCancel}>
                 Cancelar
               </button>
             </div>

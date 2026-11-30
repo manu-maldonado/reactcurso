@@ -38,20 +38,42 @@ export function GetAllProducts({ products, onEdit, onRemove }) {
       <table>
         <thead>
           <tr>
-            <th>#</th>
+            <th>Editar</th>
+            <th>Eliminar</th>
             <th
               onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "nombre" })
+                setIsAsending({ order: !isAsending, key: "id" })
               }
             >
-              Nombre
+              Identificador
             </th>
             <th
               onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "precio" })
+                setIsAsending({ order: !isAsending, key: "title" })
+              }
+            >
+              Titulo
+            </th>
+            <th
+              onClick={(evt) =>
+                setIsAsending({ order: !isAsending, key: "category" })
+              }
+            >
+              Categoria
+            </th>
+            <th
+              onClick={(evt) =>
+                setIsAsending({ order: !isAsending, key: "price" })
               }
             >
               Precio
+            </th>
+            <th
+              onClick={(evt) =>
+                setIsAsending({ order: !isAsending, key: "descripcion" })
+              }
+            >
+              Descripción
             </th>
             <th
               onClick={(evt) =>
@@ -60,13 +82,7 @@ export function GetAllProducts({ products, onEdit, onRemove }) {
             >
               Stock
             </th>
-            <th
-              onClick={(evt) =>
-                setIsAsending({ order: !isAsending, key: "categoria" })
-              }
-            >
-              Categoria
-            </th>
+            <th>Ver Detalles</th>
           </tr>
         </thead>
         <tbody>
