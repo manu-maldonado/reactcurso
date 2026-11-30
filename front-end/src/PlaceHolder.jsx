@@ -1,10 +1,10 @@
 import { useAsync } from "./hooks/useAsync";
-import { placeHolderServices } from "./services/placeHolderService";
+import { implementServices } from "./services/implementServices";
 import { ErrorPanel } from "./components/ErrorPanel";
 
 export function PlaceHolder() {
   const { data, loading, error, recargar } = useAsync(
-    (signal) => placeHolderServices.get(signal),
+    (signal) => implementServices.get(signal),
     [],
   );
 

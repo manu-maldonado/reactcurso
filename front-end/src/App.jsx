@@ -5,7 +5,7 @@ import viteLogo from "./assets/vite.svg";
 import "./App.css";
 import { allProducts } from "./productosMock.js";
 import { Catalogo } from "./Catalogo.jsx";
-import { UseEffectSinArreglo } from "./UseEffectSinArreglo.jsx";
+//import { UseEffectSinArreglo } from "./UseEffectSinArreglo.jsx";
 import { UseEffectArregloVacio } from "./UseEffectArregloVacio.jsx";
 import { UseEffectVariables } from "./UseEffectVariables.jsx";
 import { UseEffectCleanup } from "./UseEffectCleanup.jsx";
@@ -13,9 +13,10 @@ import { SearchTermBox } from "./SearchTermBox.jsx";
 import { SearchProduct } from "./SearchProduct";
 import { Calculadora } from "./Calculadora.jsx";
 import { PlaceHolder } from "./PlaceHolder.jsx";
-import { DetallePlaceHolder } from "./DetallePlaceHolder.jsx";
+//import { DetallePlaceHolder } from "./DetallePlaceHolder.jsx";
 import { Home } from "./Home.jsx";
 import { BrowserRouter, Routes, Route, Link } from "react-router-dom";
+import { ServiciosEjercicio } from "./ServiciosEjercicio.jsx";
 
 function App() {
   const [count, setCount] = useState(0);
@@ -30,7 +31,7 @@ function App() {
         <main>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/detalle/:id" element={<DetallePlaceHolder />} />
+            {/* <Route path="/detalle/:id" element={<DetallePlaceHolder />} /> */}
           </Routes>
           <section id="center">
             <div className="hero">
@@ -47,14 +48,14 @@ function App() {
             {/* <PlaceHolder /> */}
             <div>
               <h1>Get started</h1>
+              <ServiciosEjercicio />
+              <br />
+              <br />
               <h3>Call Api search</h3>
               <SearchTermBox />
               <p>
                 Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
               </p>
-              <UseEffectSinArreglo />
-              <UseEffectArregloVacio />
-              <UseEffectVariables />
               <UseEffectCleanup />
             </div>
             <Calculadora />
