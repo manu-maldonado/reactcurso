@@ -48,7 +48,8 @@ export class HttpClient {
       );
     }
 
-    return response.json();
+    const responseBody = await response.text();
+    return responseBody.trim() ? JSON.parse(responseBody) : null;
   }
 
   get(endpoint, options)          { return this.request(endpoint, { ...options, method: "GET" }); }

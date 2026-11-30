@@ -1,22 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export function UseEffectsArregloVacio() {
-    const [users, setUsers] = useState([]);
+export function UseEffectArregloVacio(){
+    const [users,setUsers] = useState([]);
 
 
-    useEffect(() => {
-        console.log("El Componente fue cargado: acabamos de consultar datos de la API");
+    useEffect(()=>{
+        console.log("componente useEffectArregloVacio fue cargado: acabamos de consultar datos desde un API")
 
         setTimeout(() => {
-            setUsers({id:1, nombre: "juanito"}, {id:2, nombre: "pedrito"});
+            setUsers([{id:1, nombre:"juanito escarcha"},{id:2, nombre:"el cris"}])
         }, 1000);
-    }, []);
+    }, [])
 
     return (
         <ul>
-            {users.map((user) => (
-                <li key={user.id}>{user.nombre}</li>
-            ))}
+            {users.map(x=> <li key={x.id}>{x.nombre}</li>)}
         </ul>
-    );
+    )
 }

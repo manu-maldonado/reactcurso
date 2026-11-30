@@ -1,22 +1,19 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-export function useEffectCleanUp() {
-    const [segundos, setSegundos] = useState(0);
+export function UseEffectCleanup(){
+    const [segundos, setSegundos] = useState(0)
 
-    useEffect(() => {
-        const intervalo = setInterval(() => {
-            setSegundos((prevSegundos) => prevSegundos + 1);
-        }, 1000);
+    useEffect(()=>{
+        //inicializar un temporizador
+        const intervalo = setInterval(() =>{
+            setSegundos((prev) => prev +1)
+        }, 1000)
 
         return () => {
-            console.log("Limpiando el intervalo para evitar fugas de memoria");
-            clearInterval(intervalo);
-        };
-    }, [segundos]);
+            console.log("Limpiando intervalo para evitar fugas de memoria...")
+            clearInterval(intervalo)
+        }
+    }, [])
 
-    return (
-        <div>
-            <p>Segundos activos en la vista render: {segundos}</p>
-        </div>
-    );
+    return <p>Segundos activos en la vista rendereada: {segundos}</p>
 }
