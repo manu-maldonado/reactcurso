@@ -1,0 +1,1 @@
+Ejecuta el npm run dev con el siguiente comando "npm run dev -- practicas --port 5174" para ver el front.

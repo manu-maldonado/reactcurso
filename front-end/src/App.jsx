@@ -17,6 +17,7 @@ import { UseEffectSinArreglo } from "./UseEffectSinArreglo.jsx";
 import { UseEffectArregloVacio } from "./UseEffectArregloVacio.jsx";
 import { UseEffectVariables } from "./UseEffectVariables.jsx";
 import { UseEffectCleanup } from "./UseEffectCleanup.jsx";
+import UseEffectCargaAsincrona from "./cargaasincrona/UseEffectCargaAsincrona.jsx";
 
 function HomePage() {
   const [count, setCount] = useState(0);
@@ -46,6 +47,9 @@ function HomePage() {
           <UseEffectArregloVacio />
           <UseEffectVariables />
           <UseEffectCleanup />
+          <hr />
+          <h4>Carga asíncrona simulada</h4>
+          <UseEffectCargaAsincrona />
         </article>
 
         <article className="glass-card counter-card">
